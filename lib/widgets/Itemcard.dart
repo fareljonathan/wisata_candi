@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/candi.dart';
 import '../screens/detail_screen.dart';
 
@@ -31,12 +32,17 @@ class ItemCard extends StatelessWidget {
           children: [
             // TODO: 3. Buat Image sebagai anak dari Column
             Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
-                child: Image.asset(
-                  candi.imageAsset,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
+              // TODO: 7. Implementasi Hero Animation
+
+              child: Hero(
+                tag: candi.imageAsset,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Image.asset(
+                    candi.imageAsset,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
